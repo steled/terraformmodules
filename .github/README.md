@@ -1,5 +1,5 @@
 ![latest version](https://img.shields.io/github/v/tag/steled/terraformmodules
-) ![renovate workflow](https://github.com/steled/terraformmodules/actions/workflows/renovate.yaml/badge.svg) ![terraform workflow](https://github.com/steled/terraformmodules/actions/workflows/terraform.yaml/badge.svg)
+) ![renovate workflow](https://github.com/steled/terraformmodules/actions/workflows/renovate.yml/badge.svg) ![terraform workflow](https://github.com/steled/terraformmodules/actions/workflows/ci.yml/badge.svg)
 
 # terraformmodules
 
