@@ -1,0 +1,44 @@
+name: 🚀 Release
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: plan
+    uses: steled/github-workflows/.github/workflows/semver-tag.yml@b10e4b4e5af300368ae8f5646103908d1952f691 # v1.0.1
+    permissions:
+      contents: write
+    with:
+      dry-run: true
+      scheme: v0-minor
+      paths: &release-paths |
+        :(glob)**/*.tf
+
+  test:
+    name: test
+    needs: plan
+    if: needs.plan.outputs.new-tag != ''
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: write
+      pull-requests: write
+
+  tag:
+    name: tag
+    needs: test
+    uses: steled/github-workflows/.github/workflows/semver-tag.yml@b10e4b4e5af300368ae8f5646103908d1952f691 # v1.0.1
+    permissions:
+      contents: write
+    with:
+      scheme: v0-minor
+      paths: *release-paths
